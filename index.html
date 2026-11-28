@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-title" content="Værktøjer">
 <link rel="manifest" href="./manifest.json">
 <link rel="apple-touch-icon" href="./icon-192.png">
-<title>Værktøjer</title>
+<title>Portefølje</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2222%22 fill=%22%2333415C%22/><path d=%22M20 65 L40 45 L55 58 L80 30%22 stroke=%22%2354C98B%22 stroke-width=%228%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/></svg>">
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Inconsolata:wght@400;500;600;700&display=swap');
@@ -856,7 +856,19 @@
   .ak-sale-details-modal:has(#capDetailsEdit) .ak-sale-details-body {overflow-y:auto}
   .ak-sale-details-modal:has(#capDetailsEdit) .ak-details-summary {grid-template-columns:repeat(4,minmax(0,1fr))}
   @media(max-width:650px){.ak-sale-details-modal:has(#capDetailsEdit) .ak-details-summary{grid-template-columns:repeat(2,minmax(0,1fr))}}
-</style></head>
+</style><style>
+:root{--bg:#f0f1f5;--card:#fafafd;--border:#d9deeb;--text:#222a40;--text-muted:#536078;--text-faint:#5e6b81;--navy:#405583;--hover:#e9edf6;--entry-bg:#f1f3f9;--primary-btn:#3a4a73;--primary-btn-hover:#2f3d62;--green:#237554;--red:#9d4b43}
+body.ak-dark{--bg:#151923;--card:#1e2432;--border:#363e52;--text:#edf0f8;--text-muted:#bdc7dc;--text-faint:#a5b0c9;--navy:#a2b6ee;--hover:#293147;--entry-bg:#242c3e;--green:#63cea1;--red:#f2a69c}
+.dash-content .ak-root{max-width:1210px;width:100%;min-width:0}.dash-content .ak-panel,.dash-content .ak-card{border-radius:16px;box-shadow:0 3px 12px var(--shadow)}
+.dash-content .ak-title{font-size:clamp(28px,3.25vw,42px);letter-spacing:-.055em;line-height:1.1}
+.dash-brand small,.ov-welcome:before{color:var(--navy);font-size:10px;font-weight:750;letter-spacing:1.55px;text-transform:uppercase}
+.dash-brand small{display:block}.ov-welcome{position:relative;padding-top:22px}.ov-welcome:before{content:'Investering';position:absolute;top:0;left:0}
+.ov-cards .ov-card:first-child{grid-column:span 2;position:relative;overflow:hidden;border:0;background:repeating-radial-gradient(ellipse at 110% 125%,transparent 0 15px,#ffffff10 16px 17px,transparent 18px 25px),linear-gradient(125deg,#2f3c5e,#455477);padding:24px;color:white}
+.ov-cards .ov-card:first-child :is(.ak-card-label,p){color:#e1e7f8}.ov-cards .ov-card:first-child .ak-card-value{color:white;font-size:clamp(28px,3vw,48px);letter-spacing:-.06em}
+.ak-summary.ov-cards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:stretch}.dash-nav-item.active{background:var(--hover);color:var(--navy)}
+@media(max-width:1050px){.ak-summary.ov-cards{grid-template-columns:repeat(3,minmax(0,1fr))}.ov-cards .ov-card:first-child{grid-column:1/-1}}
+@media(max-width:650px){.ak-summary.ov-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.ov-cards .ov-card:last-child{grid-column:1/-1}.dash-nav{max-width:100%;overflow-x:auto}.dash-content{min-width:0}.ov-welcome{flex-wrap:wrap;gap:12px}.ak-panel{min-width:0}.dash-content .ak-root{padding-inline:0}}
+</style><style>.theme-options{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.theme-options button{min-width:0;text-align:left;font:inherit;color:var(--text);background:var(--card);border:1px solid var(--border);border-radius:10px;padding:10px}.theme-options button[aria-pressed=true]{border-color:var(--navy);box-shadow:0 0 0 2px var(--focus-ring)}.theme-options button[aria-pressed=true] strong:after{content:" ✓"}.sample{display:grid;grid-template-columns:23% 1fr;gap:6px;padding:6px;height:78px;border-radius:8px;background:#f0f1f5;border:1px solid #d9deeb;--tile:#fafafd;--ink:#3a4a73;margin-bottom:9px}.sample.night{background:#151923;border-color:#363e52;--tile:#252e41;--ink:#8ea4e6}.sample i,.sample em{border-radius:4px;background:var(--tile)}.sample span{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1.5fr 1fr;gap:4px}.sample b{grid-column:span 2;border-radius:4px;background:var(--ink)}</style><style>.ak-root details:has(>summary.ak-tax-overview-title){margin:14px 0 0;font-size:13px;color:var(--text-muted)}.ak-root summary.ak-tax-overview-title{cursor:pointer;color:var(--text);padding-block:5px}</style></head>
 <body>
 
 <div id="app"></div>
@@ -884,6 +896,7 @@
   const app = initializeApp(firebaseConfig);
   const auth = getAuth(app);
   const db = getFirestore(app);
+
   let currentUser = null;
   const THEME_KEY = 'verktoj-theme';
   let state = null;
@@ -1371,7 +1384,7 @@
   }
 
   function renderAskLedger(yearData, year){
-    const header = `<button class="ak-ledger-header" id="askLedgerToggleBtn"><span class="ak-ledger-arrow ${askLedgerOpen ? 'open' : ''}">▸</span><span>ASK-skatterapport ${year}</span></button>`;
+    const header = `<button class="ak-ledger-header" id="askLedgerToggleBtn"><span class="ak-ledger-arrow ${askLedgerOpen ? 'open' : ''}">▸</span><span>Skatterapport ${year}</span></button>`;
     if(!askLedgerOpen) return `<div class="ak-ledger">${header}</div>`;
     const rows = (yearData.sales || []).map(s => `<div class="ak-ledger-row"><span class="k">${escapeHtml((s.gevinst >= 0 ? 'Gevinst' : 'Tab') + ' – ' + (s.navn || 'salg'))}</span><span class="v ${s.gevinst >= 0 ? 'pos' : 'neg'}">${fmtKr(s.gevinst)}</span></div>`).join('') || '<div class="ak-ledger-empty">Tilføj din første ASK-handel, så bygger rapporten sig selv op her.</div>';
     const carryTaxIn = yearData.carryIn * 0.17;
@@ -1588,7 +1601,14 @@
     const bodyEl = document.getElementById('settingsBody');
     if(!headerEl || !bodyEl) return;
 
-    if(settingsView === 'info'){
+    if(settingsView === 'appearance'){
+
+      headerEl.innerHTML='<div class="ak-modal-header"><button class="ak-modal-back" id="appearanceBack" aria-label="Tilbage til indstillinger">‹</button><div class="ak-modal-title">Udseende</div><button class="ak-modal-close" id="settingsClose" aria-label="Luk">×</button></div>';
+      bodyEl.innerHTML='<div style="padding:20px"><p class="ak-subtitle">Vælg det tema, der er mest behageligt for dig.</p><div class="theme-options" role="group" aria-label="Vælg tema">'+[false,true].map(d=>'<button type="button" data-mode="'+d+'" aria-pressed="'+(d===darkMode)+'"><span class="sample '+(d?'night':'')+'" aria-hidden="true"><i></i><span><b></b><em></em><em></em></span></span><strong>'+(d?'Mørkt tema':'Lyst tema')+'</strong></button>').join('')+'</div></div>';
+      const choices=bodyEl.querySelectorAll('[data-mode]');
+      choices.forEach(b=>b.onclick=()=>{if((b.dataset.mode==='true')!==darkMode)skiftTema();choices.forEach(c=>c.setAttribute('aria-pressed',String((c.dataset.mode==='true')===darkMode)));});
+      document.getElementById('appearanceBack').onclick=()=>{settingsView='main';renderSettingsBody();document.getElementById('appearanceBtn').focus();};
+    } else if(settingsView === 'info'){
       headerEl.innerHTML = `
         <div class="ak-modal-header">
           <button class="ak-modal-back tip-right" id="infoBackBtn" data-tip="Tilbage">‹</button>
@@ -1685,7 +1705,7 @@
       `;
       bodyEl.innerHTML = `
         <div style="padding:22px 26px;">
-          <button class="ak-settings-row ak-settings-row-link" id="installAppBtn">
+          <button class="ak-settings-row ak-settings-row-link" style="margin-bottom:10px" id="appearanceBtn"><span class="ak-settings-row-text"><span class="ak-settings-row-title">Udseende</span><span class="ak-settings-row-sub">${darkMode?"Mørkt tema":"Lyst tema"}</span></span><span aria-hidden="true">›</span></button><button class="ak-settings-row ak-settings-row-link" id="installAppBtn">
             <div class="ak-settings-row-text">
               <div class="ak-settings-row-title">Installér som app ${koererSomInstalleretApp() ? '<span class="ak-install-status">✓ Installeret</span>' : ''}</div>
               <div class="ak-settings-row-sub">${installStatusText()}</div>
@@ -1727,6 +1747,7 @@
 
         </div>
       `;
+      document.getElementById('appearanceBtn').onclick=()=>{settingsView='appearance';renderSettingsBody();bodyEl.querySelector('[aria-pressed=true]').focus();};
       document.getElementById('installAppBtn').addEventListener('click', haandterAppInstallation);
       document.getElementById('giftToggle').addEventListener('click', () => {
         state.gift = !state.gift; save();
@@ -2191,7 +2212,7 @@
         ${loginFejl ? '<div class="ak-auth-error">' + escapeHtml(loginFejl) + '</div>' : ''}
         ${loginBesked ? '<div class="ak-auth-message">' + escapeHtml(loginBesked) + '</div>' : ''}
       </div>
-      ${renderThemeToggle()}
+      
     `;
     const emailEl = document.getElementById('auth-email');
     emailEl.addEventListener('input', () => { authEmailDraft = emailEl.value; });
@@ -2212,7 +2233,7 @@
     unlockBackgroundScroll();
     document.getElementById('app').innerHTML = `
       <div class="ak-loading"><div class="ak-spinner"></div>Henter dine salg …</div>
-      ${renderThemeToggle()}
+      
     `;
   }
 
@@ -2291,7 +2312,7 @@
       <div class="dash-shell">
         <aside class="dash-sidebar ${sidebarCollapsed ? 'collapsed' : ''}">
           <div class="dash-sidebar-top">
-            <div class="dash-brand">Værktøjer</div>
+            <div class="dash-brand"><small>Investering</small>Portefølje</div>
             <button class="dash-collapse-btn tip-right" id="sidebarToggleBtn" data-tip="${sidebarCollapsed ? 'Fold menu ud' : 'Fold menu sammen'}">${sidebarCollapsed ? '›' : '‹'}</button>
           </div>
           <nav class="dash-nav">
@@ -2328,7 +2349,7 @@
       ${renderSettingsModal()}
       ${renderPfModal()}
       ${renderPfYearModal()}
-      ${renderThemeToggle()}
+      
       ${renderUndoToast()}
       <div id="certificateToastContainer">${renderCertificateUndoToast()}</div>
       <div id="brokerToastContainer">${renderBrokerUndoToast()}</div>
@@ -2423,8 +2444,8 @@
 
     const askCarryTax = askYearData.carryOut * 0.17;
     const askInline = `
-      <div class="ak-tax-overview-head"><div><div class="ak-tax-overview-title">Skatteoverblik · aktiesparekonto</div><div class="ak-tax-overview-sub">ASK holdes adskilt fra dit almindelige depot og bruger en vejledende 17%-visning.</div></div><span class="ak-tax-overview-rate">ASK · 17%</span></div>
-      <div class="ak-summary"><div class="ak-card"><div class="ak-card-label">Gevinst/tab i alt</div><div class="ak-card-value ${askIsGain ? 'pos' : 'neg'}">${fmtKr(askYearData.totalGevinst)}</div></div><div class="ak-card"><div class="ak-card-label">Beregnet skat på salg</div><div class="ak-card-value">${fmtKr(askYearData.totalSkat)}</div></div><div class="ak-card"><div class="ak-card-label">Efter skat</div><div class="ak-card-value ${askYearData.netto >= 0 ? 'pos' : 'neg'}">${fmtKr(askYearData.netto)}</div></div><div class="ak-card"><div class="ak-card-label">Tab til modregning</div><div class="ak-card-value ${askYearData.carryOut > 0 ? 'neg' : ''}">${fmtKr(askCarryTax)}</div></div></div>
+      <div class="ak-tax-overview-head"><div><div class="ak-tax-overview-title">Skatteoverblik · aktiesparekonto</div><div class="ak-tax-overview-sub">17 % af kontoens årsafkast efter lagerprincippet. Her estimeres kun ud fra registrerede salg; åbne positioner kan ændre bankens opgørelse.</div></div><span class="ak-tax-overview-rate">ASK · 17%</span></div>
+      <div class="ak-summary"><div class="ak-card"><div class="ak-card-label">Årets resultat</div><div class="ak-card-value ${askIsGain ? 'pos' : 'neg'}">${fmtKr(askYearData.totalGevinst)}</div></div><div class="ak-card"><div class="ak-card-label">Skatteestimat</div><div class="ak-card-value">${fmtKr(askYearData.totalSkat)}</div></div><div class="ak-card"><div class="ak-card-label">Efter skat (est.)</div><div class="ak-card-value ${askYearData.netto >= 0 ? 'pos' : 'neg'}">${fmtKr(askYearData.netto)}</div></div><div class="ak-card"><div class="ak-card-label">Handler i året</div><div class="ak-card-value">${askYearData.sales.length}</div></div></div>
       <div class="ak-carry-note">ASK-tallene holdes helt uden for 27/42%-beregningen og fremførte tab på dit almindelige depot. Bankens lageropgørelse er den endelige.${askYearData.carryOut > 0 ? ` Den viste negative ASK-skat på ${fmtKr(askCarryTax)} svarer vejledende til ${fmtKr(askYearData.carryOut)} i fremtidigt positivt ASK-afkast, før der igen beregnes ASK-skat.` : askYearData.carryIn > 0 ? ` Fremført negativ ASK-skat fra tidligere år er medregnet i årets vejledende skat.` : ''}</div>
       ${renderAskLedger(askYearData, activeYear)}`;
 
@@ -2460,10 +2481,10 @@
           </div>
 
           <div class="ak-summary">
-            <div class="ak-card"><div class="ak-card-label">Gevinst/tab i alt</div><div class="ak-card-value ${isGain ? 'pos' : 'neg'}">${fmtKr(yearData.totalGevinst)}</div></div>
-            <div class="ak-card"><div class="ak-card-label">Beregnet skat på salg</div><div class="ak-card-value">${fmtKr(yearData.totalSkat)}</div></div>
-            <div class="ak-card"><div class="ak-card-label">Efter skat</div><div class="ak-card-value">${fmtKr(yearData.netto)}</div></div>
-            <div class="ak-card"><div class="ak-card-label">Tab til modregning</div><div class="ak-card-value ${yearData.carryOut > 0 ? 'neg' : ''}">${fmtKr(yearData.carryOut)}</div></div>
+            <div class="ak-card"><div class="ak-card-label">Årets resultat</div><div class="ak-card-value ${isGain ? 'pos' : 'neg'}">${fmtKr(yearData.totalGevinst)}</div></div>
+            <div class="ak-card"><div class="ak-card-label">Skatteestimat</div><div class="ak-card-value">${fmtKr(yearData.totalSkat)}</div></div>
+            <div class="ak-card"><div class="ak-card-label">Efter skat (est.)</div><div class="ak-card-value">${fmtKr(yearData.netto)}</div></div>
+            <div class="ak-card"><div class="ak-card-label">Handler i året</div><div class="ak-card-value">${yearData.sales.length}</div></div>
           </div>
 
           ${yearData.carryOut > 0 ? `<div class="ak-carry-note"><strong>${fmtKr(yearData.carryOut)}</strong> står stadig til modregning. Du kan derfor realisere tilsvarende nettoaktiegevinster, før beregningen begynder at vise skat.</div>` : yearData.carryIn > 0 ? `<div class="ak-carry-note">Dit fremførte tab fra tidligere år er nu fuldt modregnet i ${activeYear}.</div>` : ''}
@@ -2624,7 +2645,7 @@
     const s=capitalSummary(capitalYear);
     const years=Array.from(new Set([capitalYear,new Date().getFullYear(),...capitalFunds().map(f=>f.year)])).sort((a,b)=>b-a);
     const funds=[...s.funds].sort((a,b)=>capitalSort==='resultat'?(capitalCalc(b).result??-Infinity)-(capitalCalc(a).result??-Infinity):a.name.localeCompare(b.name,'da'));
-    return `<div class="ak-root"><div class="ak-view-header"><div class="ak-title">Aktiesalg &amp; skat</div><div class="ak-subtitle">Kapitalindkomst fra lagerbeskattede fonde i almindeligt depot.</div></div>${renderAktiesalgTabs()}<div class="ak-panel ak-year-toolbar"><div><div class="ak-year-toolbar-title">Vælg skatteår</div><div class="ak-year-toolbar-sub">Køb, salg og beholdning opgøres samlet pr. fond og år.</div></div><select id="capitalYear" class="ak-year-select" aria-label="Vælg kapitalindkomstår">${years.map(y=>`<option ${y===capitalYear?'selected':''}>${y}</option>`).join('')}</select></div><section class="ak-panel"><div class="ak-tax-overview-head"><div><div class="ak-tax-overview-title">Skatteoverblik · kapitalindkomst</div><div class="ak-tax-overview-sub">Holdes adskilt fra aktieindkomst, ASK og certifikater.</div></div><span class="ak-tax-overview-rate">Lagerprincip</span></div><div class="ak-summary">${[['Årets resultat',s.complete?fmtKr(s.result):'Afventer'],['Vejledende skat',s.taxComplete?fmtKr(s.tax):'Vælg sats / værdi'],['Efter skat (est.)',s.taxComplete?fmtKr(s.result-s.tax):'Afventer'],['Handler i året',s.funds.reduce((n,f)=>n+f.trades.length,0)]].map(([l,v])=>`<div class="ak-card"><div class="ak-card-label">${l}</div><div class="ak-card-value">${v}</div></div>`).join('')}</div><div class="cert-disclaimer">Årsresultat = slutværdi + nettosalg + udlodninger − køb inkl. omkostninger − startværdi. En manglende slutværdi tæller aldrig som 0. Skattesatsen vælges frivilligt pr. årsopgørelse; reserven tager ikke højde for din øvrige kapitalindkomst eller skatteværdien af tab.</div><details style="margin-top:14px"><summary class="ak-tax-overview-title">Skatterapport ${capitalYear}</summary>${s.funds.map(f=>{const c=capitalCalc(f);return `<div class="ak-preview-row"><span class="k">${escapeHtml(f.name)}</span><span class="v">${c.result===null?'Afventer slutværdi':fmtKr(c.result)}</span></div>`;}).join('')}<p class="ak-subtitle">Åbn den enkelte fond nedenfor for beregning og alle handler. Fairrente er kapitalindkomst og lagerbeskattet fra 2026. Kontrollér altid fondstype og årsopgørelsen; funktionen er ikke til aktiebaserede ETF'er, ASK eller pension.</p><p class="ak-subtitle"><a href="https://fairrente.dk/privat/" target="_blank" rel="noopener">Fairrentes skatteoplysninger</a> · <a href="https://skat.dk/borger/aktier-og-andre-vaerdipapirer/skat-af-investeringsbeviser-udstedt-af-investeringsforeninger-og-investeringsselskaber" target="_blank" rel="noopener">Skattestyrelsen</a></p></details></section><section class="ak-panel"><div class="ak-list-header"><div><div class="ak-list-title">Fonde · ${capitalYear}</div><div class="ak-subtitle">Én årsopgørelse pr. fond og depot.</div></div><div class="cap-actions"><select id="capitalSort" aria-label="Sortér fonde"><option value="navn" ${capitalSort==='navn'?'selected':''}>Navn</option><option value="resultat" ${capitalSort==='resultat'?'selected':''}>Størst årsafkast</option></select><button id="capitalAdd" class="ak-add-btn">+ Tilføj handler</button></div></div>${funds.length?funds.map(capitalCard).join(''):'<div class="ak-empty-panel">Ingen fonde registreret i dette år.</div>'}</section>${capitalUndo?'<button class="ak-undo-btn" id="capitalUndo">Årsopgørelse slettet · Fortryd</button>':''}</div>`;
+    return `<div class="ak-root"><div class="ak-view-header"><div class="ak-title">Aktiesalg &amp; skat</div><div class="ak-subtitle">Kapitalindkomst fra lagerbeskattede fonde i almindeligt depot.</div></div>${renderAktiesalgTabs()}<div class="ak-panel ak-year-toolbar"><div><div class="ak-year-toolbar-title">Vælg skatteår</div><div class="ak-year-toolbar-sub">Køb, salg og beholdning opgøres samlet pr. fond og år.</div></div><select id="capitalYear" class="ak-year-select" aria-label="Vælg kapitalindkomstår">${years.map(y=>`<option ${y===capitalYear?'selected':''}>${y}</option>`).join('')}</select></div><section class="ak-panel"><div class="ak-tax-overview-head"><div><div class="ak-tax-overview-title">Skatteoverblik · kapitalindkomst</div><div class="ak-tax-overview-sub">Holdes adskilt fra aktieindkomst, ASK og certifikater.</div></div><span class="ak-tax-overview-rate">Lagerprincip</span></div><div class="ak-summary">${[['Årets resultat',s.complete?fmtKr(s.result):'Afventer'],['Skatteestimat',s.taxComplete?fmtKr(s.tax):'Vælg sats / værdi'],['Efter skat (est.)',s.taxComplete?fmtKr(s.result-s.tax):'Afventer'],['Handler i året',s.funds.reduce((n,f)=>n+f.trades.length,0)]].map(([l,v])=>`<div class="ak-card"><div class="ak-card-label">${l}</div><div class="ak-card-value">${v}</div></div>`).join('')}</div><div class="cert-disclaimer">Årsresultat = slutværdi + nettosalg + udlodninger − køb inkl. omkostninger − startværdi. En manglende slutværdi tæller aldrig som 0. Skattesatsen vælges frivilligt pr. årsopgørelse; reserven tager ikke højde for din øvrige kapitalindkomst eller skatteværdien af tab.</div><details style="margin-top:14px"><summary class="ak-tax-overview-title">Skatterapport ${capitalYear}</summary>${s.funds.map(f=>{const c=capitalCalc(f);return `<div class="ak-preview-row"><span class="k">${escapeHtml(f.name)}</span><span class="v">${c.result===null?'Afventer slutværdi':fmtKr(c.result)}</span></div>`;}).join('')}<p class="ak-subtitle">Åbn den enkelte fond nedenfor for beregning og alle handler. Denne rapport er til lagerbeskattede fonde i almindeligt depot, hvor afkastet beskattes som kapitalindkomst. Kontrollér, at din fond hører til her.</p><p class="ak-subtitle"><a href="https://skat.dk/borger/aktier-og-andre-vaerdipapirer/skat-af-investeringsbeviser-udstedt-af-investeringsforeninger-og-investeringsselskaber" target="_blank" rel="noopener">Skattestyrelsen</a></p></details></section><section class="ak-panel"><div class="ak-list-header"><div><div class="ak-list-title">Fonde · ${capitalYear}</div><div class="ak-subtitle">Én årsopgørelse pr. fond og depot.</div></div><div class="cap-actions"><select id="capitalSort" aria-label="Sortér fonde"><option value="navn" ${capitalSort==='navn'?'selected':''}>Navn</option><option value="resultat" ${capitalSort==='resultat'?'selected':''}>Størst årsafkast</option></select><button id="capitalAdd" class="ak-add-btn">+ Tilføj handler</button></div></div>${funds.length?funds.map(capitalCard).join(''):'<div class="ak-empty-panel">Ingen fonde registreret i dette år.</div>'}</section>${capitalUndo?'<button class="ak-undo-btn" id="capitalUndo">Årsopgørelse slettet · Fortryd</button>':''}</div>`;
   }
   function wireCapitalCards(){
     document.querySelectorAll('[data-cap-open]').forEach(b=>b.onclick=e=>{e.stopPropagation();openCapitalModal(b.dataset.capOpen);});
@@ -2795,9 +2816,9 @@
       ${embedded ? renderAktiesalgTabs() : ''}
       <div class="ak-panel ak-year-toolbar"><div class="ak-year-toolbar-copy"><div class="ak-year-toolbar-title">Vælg skatteår</div><div class="ak-year-toolbar-sub">Certifikater vises og opgøres pr. kalenderår.</div></div><select class="ak-year-select" id="certificateYearSelect" aria-label="Vælg certifikatår">${certYears.map(y => `<option value="${y}" ${y === certificateYear ? 'selected' : ''}>${y}</option>`).join('')}</select></div>
       <div class="ak-panel">
-        <div class="cert-toolbar"><div><div class="ak-list-title">Vejledende skattereserve</div><div class="ak-subtitle">Du vælger selv den sats, du vil lægge til side.</div></div><div class="ak-field"><label for="certTaxRate">Vejledende skattesats (%)</label><input id="certTaxRate" type="number" min="0" max="100" step="0.1" value="${rate}"></div></div>
-        <div class="cert-summary"><div class="ak-card"><div class="ak-card-label">Årets resultat</div><div class="ak-card-value ${total >= 0 ? 'pos' : 'neg'}">${fmtKr(total)}</div></div><div class="ak-card"><div class="ak-card-label">Sats til reserve</div><div class="ak-card-value">${rate.toLocaleString('da-DK',{maximumFractionDigits:1})}%</div></div><div class="ak-card"><div class="ak-card-label">Skat der skal betales</div><div class="ak-card-value">${fmtKr(reserve)}</div></div></div>
-        <div class="cert-disclaimer"><strong>Vigtigt:</strong> Certifikater kan have en anden skattemæssig behandling end aktier og ASK, og nogle opgøres efter lagerprincippet. Brug resultatet som en personlig reserve. Kontrollér altid produktets skatteoplysninger og årsopgørelsen hos Skattestyrelsen.</div>
+        <div class="cert-toolbar"><div><div class="ak-list-title">Skatteoverblik · certifikater</div><div class="ak-subtitle">Personlig reserve ud fra registrerede årsresultater og din valgte sats.</div></div><div class="ak-field"><label for="certTaxRate">Vejledende skattesats (%)</label><input id="certTaxRate" type="number" min="0" max="100" step="0.1" value="${rate}"></div></div>
+        <div class="ak-summary">${[["Årets resultat",fmtKr(total)],["Skatteestimat",fmtKr(reserve)],["Efter skat (est.)",fmtKr(total-reserve)],["Handler i året",certs.length]].map(([k,v])=>`<div class="ak-card"><div class="ak-card-label">${k}</div><div class="ak-card-value">${v}</div></div>`).join("")}</div>
+        <details class="cert-report"><summary class="ak-tax-overview-title">Skatterapport ${certificateYear}</summary><p>Hvis certifikatet er en finansiel kontrakt, medregnes også årets urealiserede gevinst eller tab. Kontrollér produktets klassifikation.</p>${certs.map(c=>`<div class="ak-preview-row"><span>${escapeHtml(c.name)}</span><strong>${fmtKr(certificateResult(c))}</strong></div>`).join("")||"Ingen registreringer for året."}<p>Reserve: positivt nettoresultat × ${rate} %. Et nettotab giver ikke automatisk en skatteudbetaling. Fremførte tab og øvrig kapitalindkomst indgår ikke i estimatet.</p><a href="https://skat.dk/borger/aktier-og-andre-vaerdipapirer/finansielle-kontrakter" target="_blank" rel="noopener">Skattestyrelsens regler om finansielle kontrakter</a></details>
       </div>
       <div class="ak-panel"><div class="ak-list-header"><div><div class="ak-list-title">Certifikat-handler · ${certificateYear}</div><div class="ak-subtitle">Indtast startværdi og slutværdi/udbetaling for den relevante opgørelse.</div></div><div style="display:flex;gap:8px;align-items:center;"><select id="depotSortSelect" aria-label="Sortér handler" style="width:auto;"><option value="nyeste" ${depotSort === 'nyeste' ? 'selected' : ''}>Nyeste</option><option value="aeldste" ${depotSort === 'aeldste' ? 'selected' : ''}>Ældste</option><option value="resultat" ${depotSort === 'resultat' ? 'selected' : ''}>Størst afkast (kr.)</option><option value="procent" ${depotSort === 'procent' ? 'selected' : ''}>Størst afkast (%)</option></select><button class="ak-add-btn" id="certAddBtn">+ Tilføj certifikat</button></div></div><div class="ak-entry-list">${certHtml}</div></div>${movedTradeNotice ? `<div class="ak-footnote">${escapeHtml(movedTradeNotice)}</div>` : ''}</div>`;
   }
@@ -3144,7 +3165,7 @@
     return `
       <div class="ak-root">
         <div class="ak-view-header">
-          ${overviewToolbar()}<div class="ak-title">Månedsopdatering</div>
+          <div class="ak-title">Månedsopdatering</div>
           <div class="ak-subtitle">Indtast din porteføljeværdi måned for måned — afkastet beregnes automatisk og holder indskud ude af regnestykket.</div>
         </div>
 
@@ -4630,21 +4651,22 @@
     return {last,measured,complete,gain:measured.reduce((a,r)=>a+r.endringKr,0), pct:measured.every(r=>r.endringPct!=null)?measured.reduce((a,r)=>a*(1+r.endringPct/100),1)*100-100:null};
   }
   function renderOverviewChart(rows){
-    const yearRows=rows.filter(r=>r.aar===overviewYear);
+    const history=currentView==="portefolje";
+    const yearRows=history?rows:rows.filter(r=>r.aar===overviewYear);
     const tabs=`<div class="ov-chart-head"><div><h2>Din udvikling</h2><p>Porteføljeværdi og afkast korrigeret for indskud og udtræk</p></div><div class="ov-switch" role="group" aria-label="Diagramtype"><button data-chart="value" aria-pressed="${overviewChart==='value'}">Porteføljeværdi</button><button data-chart="returns" aria-pressed="${overviewChart==='returns'}">Månedligt afkast</button></div></div>`;
     const unit=`<div class="ov-unit-slot"><div class="ov-unit ov-switch ${overviewChart==='value'?'ov-unit-placeholder':''}" ${overviewChart==='value'?'inert aria-hidden="true"':''} role="group" aria-label="Afkast enhed"><button data-unit="kr" aria-pressed="${overviewUnit==='kr'}">Kroner</button><button data-unit="pct" aria-pressed="${overviewUnit==='pct'}">Procent</button></div></div>`;
     let chart='';
     if(overviewChart==='value'){
       const baseline=rows.find(r=>r.aar===overviewYear-1&&r.maaned===12);
-      chart=buildPortefoljeChartSvg(baseline?[baseline,...yearRows]:yearRows);
+      chart=buildPortefoljeChartSvg(history?rows:baseline?[baseline,...yearRows]:yearRows);
     }else{
       const values=yearRows.filter(r=>r.endringKr!=null);
       if(values.length){
         const get=r=>overviewUnit==='kr'?r.endringKr:r.endringPct;
         const limit=Math.max(1,...values.map(r=>Math.abs(get(r)||0)));
-        chart=`<svg viewBox="0 0 720 270" role="img" aria-label="Månedligt afkast i ${overviewUnit==='kr'?'kroner':'procent'}" class="afk-chart-svg">${[-1,-0.5,0,0.5,1].map(f=>`<line x1="60" x2="705" y1="${130-f*90}" y2="${130-f*90}" stroke="var(--border)"/><text x="52" y="${134-f*90}" text-anchor="end" fill="var(--text-faint)" font-size="10">${overviewUnit==='kr'?fmtKrShort(f*limit):(f*limit).toFixed(1)+'%'}</text>`).join('')}${Array.from({length:12},(_,i)=>{
-          const r=yearRows.find(r=>r.maaned===i+1),v=r&&r.endringKr!=null?get(r):null,x=72+i*53;
-          return `${v==null?`<text x="${x+15}" y="135" text-anchor="middle" fill="var(--text-faint)" font-size="13">–</text>`:`<rect x="${x}" y="${v>=0?130-v/limit*90:130}" width="30" height="${Math.max(1,Math.abs(v)/limit*90)}" rx="3" fill="${v>=0?'var(--green)':'var(--red)'}"><title>${MAANEDSNAVNE[i]}: ${overviewUnit==='kr'?fmtKr(v):fmtPct(v)}</title></rect>`}<text x="${x+15}" y="251" text-anchor="middle" fill="var(--text-muted)" font-size="10">${MAANEDSNAVNE[i].slice(0,3)}</text>`;
+        chart=`<svg viewBox="0 0 720 270" role="img" aria-label="Månedligt afkast i ${overviewUnit==='kr'?'kroner':'procent'}" class="afk-chart-svg">${[-1,-0.5,0,0.5,1].map(f=>`<line x1="60" x2="705" y1="${130-f*90}" y2="${130-f*90}" stroke="var(--border)"/><text x="52" y="${134-f*90}" text-anchor="end" fill="var(--text-faint)" font-size="10">${overviewUnit==='kr'?fmtKrShort(f*limit):(f*limit).toFixed(1)+'%'}</text>`).join('')}${Array.from({length:history?rows.length:12},(_,i)=>{
+          const r=history?rows[i]:yearRows.find(r=>r.maaned===i+1),v=r&&r.endringKr!=null?get(r):null,step=history?636/Math.max(1,rows.length):53,w=step*.56,x=60+(i+.22)*step,label=history?MAANEDSNAVNE[r.maaned-1].slice(0,3)+" "+String(r.aar).slice(-2):MAANEDSNAVNE[i].slice(0,3);
+          return `${v==null?`<text x="${x+w/2}" y="135" text-anchor="middle" fill="var(--text-faint)" font-size="13">–</text>`:`<rect x="${x}" y="${v>=0?130-v/limit*90:130}" width="${w}" height="${Math.max(1,Math.abs(v)/limit*90)}" rx="3" fill="${v>=0?'var(--green)':'var(--red)'}"><title>${label}: ${overviewUnit==='kr'?fmtKr(v):fmtPct(v)}</title></rect>`}<text x="${x+w/2}" y="251" text-anchor="middle" fill="var(--text-muted)" font-size="10">${!history||i%Math.ceil(rows.length/8)===0?label:""}</text>`;
         }).join('')}</svg>`;
       }
     }
@@ -4681,6 +4703,7 @@
     if(user){ loginFejl = ''; loadData(); }
     else { render(); }
   });
+
 </script>
 </body>
 </html>
